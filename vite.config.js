@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  base: "/portfolio-v2/",
+  base: "/p/",
   plugins: [react()],
   server: {
     allowedHosts: [".loca.lt"],

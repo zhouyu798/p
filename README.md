@@ -1,11 +1,12 @@
-# portfolio-v2
+# p
 
-张裕个人作品集的实验版项目，用于验证滚轮进场动画和页面动效。
+Experimental portfolio site for validating opening scroll animations and page motion.
+The production site repository `zhouyu798.github.io` must not be used as this project's remote.
 
-正式站点 `zhouyu798.github.io` 不应作为本项目远程仓库。本项目部署路径固定为：
+Public URL:
 
 ```text
-https://zhouyu798.github.io/portfolio-v2/
+https://zhouyu798.github.io/p/
 ```
 
 ## Local Commands
@@ -19,42 +20,43 @@ npm run preview
 
 ## GitHub Pages
 
-1. 在 GitHub 新建空仓库 `portfolio-v2`，不要初始化 README、license 或 `.gitignore`。
-2. 绑定新仓库：
+1. Create an empty GitHub repository named `p`.
+2. Bind this project to the new repository:
 
    ```bash
-   git remote add origin https://github.com/zhouyu798/portfolio-v2.git
+   git remote set-url origin https://github.com/zhouyu798/p.git
    git branch -M main
    git push -u origin main
    ```
 
-3. 在 GitHub 仓库中打开 `Settings > Pages`。
-4. 将 `Build and deployment` 设置为 `GitHub Actions`。
-5. 推送到 `main` 后，`.github/workflows/deploy.yml` 会自动构建并发布 `dist`。
+3. In GitHub, open `Settings > Pages`.
+4. Set `Build and deployment` to `GitHub Actions`.
+5. Pushes to `main` will build and publish `dist` through `.github/workflows/deploy.yml`.
 
 ## Deployment Notes
 
-- Vite `base` 必须保持为 `/portfolio-v2/`。
-- React Router 会从 `import.meta.env.BASE_URL` 自动读取 basename。
-- public 目录资源应通过 `assetPath()` 生成路径，避免部署后 404。
-- 禁止提交本地路径：`C:/`、`/Users/`、`localhost`、`file://`。
+- Vite `base` must stay `/p/`.
+- React Router reads `basename` from `import.meta.env.BASE_URL`.
+- Public assets should continue to use `assetPath()` so deployed paths resolve under `/p/`.
+- Do not commit machine-local absolute paths or development-only URLs.
 
 ## Recovery
 
-查看提交：
+View commits:
 
 ```bash
 git log --oneline
 ```
 
-回退某次动画修改：
+Revert a motion change:
 
 ```bash
 git revert <commit>
 git push
 ```
 
-删除实验版时，可以在 GitHub 停用 Pages 或删除 `portfolio-v2` 仓库。本地断开远程：
+To remove this short-path experiment, disable Pages or delete the `p` repository on GitHub.
+To disconnect the local remote:
 
 ```bash
 git remote remove origin
@@ -62,4 +64,4 @@ git remote remove origin
 
 ## Migrating Back To The Main Site
 
-如果实验版效果确认满意，另行 clone 正式站仓库 `zhouyu798.github.io`，新建分支后复制已验证代码，把 Vite `base` 改回 `/`，重新构建测试，再通过明确的合并提交发布正式站。
+If the experiment is approved, clone `zhouyu798.github.io` separately, create a branch, copy the verified code and assets, change Vite `base` back to `/`, build-test, then publish through an explicit merge commit.
